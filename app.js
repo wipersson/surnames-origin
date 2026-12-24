@@ -104,9 +104,9 @@
     if (selectedCat) $('names').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  // SCB files are often Windows-1252 or UTF-16; fall back when strict UTF-8 decoding fails.
-  async function readText(file) {
-    const buf = await file.arrayBuffer();
+  // SCB files can use UTF-8, Windows-1252, or UTF-16; fall back when strict UTF-8 decoding fails.
+  async function readText(response) {
+    const buf = await response.arrayBuffer();
     const b = new Uint8Array(buf.slice(0, 2));
     if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(buf);
     if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(buf);
@@ -117,14 +117,15 @@
     }
   }
 
-  async function load(file) {
-    if (!file) return;
-    setStatus(`Reading ${file.name}…`);
+  async function loadBundledData() {
+    setStatus('Loading SCB surname data…');
     try {
       await new Promise((r) => setTimeout(r)); // let the status paint before heavy work
-      data = build(ParseCsv.parseCsv(await readText(file)));
+      const response = await fetch('TAB614_en.csv');
+      if (!response.ok) throw new Error(`Could not load TAB614_en.csv (${response.status}).`);
+      data = build(ParseCsv.parseCsv(await readText(response)));
     } catch (e) {
-      setStatus(e.message || 'Could not read the file.', true);
+      setStatus(e.message || 'Could not load the surname data.', true);
       return;
     }
     const lost = [...data.names].filter((n) => /\uFFFD|ï¿½/.test(n.name)).length;
@@ -132,9 +133,8 @@
     slider.max = data.years.length - 1;
     slider.value = data.years.length - 1;
     selectedCat = null;
-    $('upload').hidden = true;
     $('app').hidden = false;
-    setStatus(lost ? `Warning: ${lost} surnames contain broken characters (the file itself has lost å/ä/ö; re-export it from SCB).` : '');
+    setStatus(lost ? `Warning: ${lost} surnames contain broken characters.` : '');
     render();
   }
 
@@ -144,16 +144,7 @@
     .then((j) => { if (j) setLookup(j); })
     .catch(() => {});
 
-  $('file').addEventListener('change', (e) => load(e.target.files[0]));
   $('year').addEventListener('input', render);
   $('search').addEventListener('input', renderNames);
-  $('reload').addEventListener('click', () => {
-    $('file').value = '';
-    $('app').hidden = true;
-    $('upload').hidden = false;
-  });
-  const drop = $('drop');
-  ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', (e) => load(e.dataTransfer.files[0]));
+  loadBundledData();
 })();
