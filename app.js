@@ -104,11 +104,17 @@
     if (selectedCat) $('names').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  // SCB files are often Windows-1252; fall back when UTF-8 decoding yields replacement characters.
+  // SCB files are often Windows-1252 or UTF-16; fall back when strict UTF-8 decoding fails.
   async function readText(file) {
     const buf = await file.arrayBuffer();
-    const utf8 = new TextDecoder('utf-8').decode(buf);
-    return utf8.includes('\uFFFD') ? new TextDecoder('windows-1252').decode(buf) : utf8;
+    const b = new Uint8Array(buf.slice(0, 2));
+    if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(buf);
+    if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(buf);
+    try {
+      return new TextDecoder('utf-8', { fatal: true }).decode(buf);
+    } catch (e) {
+      return new TextDecoder('windows-1252').decode(buf);
+    }
   }
 
   async function load(file) {
@@ -121,13 +127,14 @@
       setStatus(e.message || 'Could not read the file.', true);
       return;
     }
+    const lost = [...data.names].filter((n) => /\uFFFD|ï¿½/.test(n.name)).length;
     const slider = $('year');
     slider.max = data.years.length - 1;
     slider.value = data.years.length - 1;
     selectedCat = null;
     $('upload').hidden = true;
     $('app').hidden = false;
-    setStatus('');
+    setStatus(lost ? `Warning: ${lost} surnames contain broken characters (the file itself has lost å/ä/ö; re-export it from SCB).` : '');
     render();
   }
 
