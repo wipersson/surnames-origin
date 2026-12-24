@@ -1,5 +1,5 @@
 (function () {
-  const { CATS, classify } = Classify;
+  const { CATS, classify, setLookup } = Classify;
   const $ = (id) => document.getElementById(id);
   const MAX_ROWS = 500;
 
@@ -137,6 +137,12 @@
     setStatus(lost ? `Warning: ${lost} surnames contain broken characters (the file itself has lost å/ä/ö; re-export it from SCB).` : '');
     render();
   }
+
+  // Dataset-based origins are optional; without the file the old heuristics are used.
+  fetch('surnames-lookup.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => { if (j) setLookup(j); })
+    .catch(() => {});
 
   $('file').addEventListener('change', (e) => load(e.target.files[0]));
   $('year').addEventListener('input', render);

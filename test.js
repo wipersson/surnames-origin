@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { classify } = require('./classify.js');
+const { classify, setLookup } = require('./classify.js');
 const { parseCsv } = require('./parse.js');
 
 test('classifies representative names', () => {
@@ -37,4 +37,12 @@ test('parseCsv handles tab delimiter and thousands separators', () => {
   const r = parseCsv('name\t2019\t2020\nLindström\t24,149\t25,000\nWallin\t12,870\t..');
   assert.equal(r.rows.get('Lindström').get(2019), 24149);
   assert.equal(r.rows.get('Wallin').get(2020), undefined);
+});
+
+test('dataset lookup takes precedence, heuristics are the fallback', () => {
+  setLookup({ asia: 'andersson\nxqz' });
+  assert.strictEqual(classify('Andersson'), 'asia');
+  assert.strictEqual(classify('Xqz'), 'asia');
+  assert.strictEqual(classify('Lindberg'), 'sv');
+  setLookup({});
 });

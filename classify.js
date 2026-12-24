@@ -83,8 +83,21 @@
     return !!m && n.length - m[0].length >= 2;
   }
 
+  // Optional dataset lookup (surname -> category id); takes precedence over the heuristics.
+  let lookup = null;
+  function setLookup(byCat) {
+    lookup = new Map();
+    for (const [cat, names] of Object.entries(byCat || {})) {
+      for (const n of names.split('\n')) if (n) lookup.set(n, cat);
+    }
+  }
+
   function classify(rawName) {
     const lower = normalize(rawName);
+    if (lookup) {
+      const hit = lookup.get(lower) || lookup.get(lower.replace(/[\s-]+/g, ''));
+      if (hit) return hit;
+    }
     const tokens = lower.split(/[\s-]+/).filter(Boolean);
     if (!tokens.length) return 'unc';
     const compact = tokens.join('');
@@ -111,7 +124,7 @@
     return 'unc';
   }
 
-  const api = { CATS, classify };
+  const api = { CATS, classify, setLookup };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Classify = api;
 })(typeof self !== 'undefined' ? self : this);
