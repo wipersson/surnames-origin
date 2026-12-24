@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweden · origin of surnames</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Sweden · origin of surnames</h1>
+  <p class="sub">Share of surname bearers per estimated origin. Source: SCB, surnames with 10+ bearers.</p>
+</header>
+
+<section id="upload">
+  <label id="drop" for="file">
+    <strong>Upload the SCB CSV file</strong>
+    <span>Drag &amp; drop or click. Columns: surname, year, count. The file is processed locally in your browser.</span>
+  </label>
+  <input id="file" type="file" accept=".csv,text/csv,text/plain">
+  <p id="status" role="status"></p>
+</section>
+
+<main id="app" hidden>
+  <div class="controls">
+    <label for="year">Year: <output id="yearOut"></output></label>
+    <input id="year" type="range" min="0" max="0" step="1">
+    <button id="reload" type="button">Load another file</button>
+  </div>
+
+  <div id="maps"></div>
+
+  <div class="legend-wrap">
+    <ul id="legend"></ul>
+  </div>
+
+  <section id="names" hidden>
+    <h2 id="namesTitle"></h2>
+    <input id="search" type="search" placeholder="Search surname…" aria-label="Search surname">
+    <p id="namesInfo"></p>
+    <div class="tablewrap"><table><thead><tr><th>Surname</th><th class="num">Bearers</th></tr></thead><tbody id="namesBody"></tbody></table></div>
+  </section>
+
+  <p class="note">Origin is estimated from surname endings and name lists, not from official records, and will be wrong for some names.
+  Non-Swedish = everything except Swedish and unclassified.</p>
+</main>
+
+<script src="classify.js"></script>
+<script src="parse.js"></script>
+<script src="sweden-path.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

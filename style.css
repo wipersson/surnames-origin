@@ -1,0 +1,36 @@
+:root { --fg:#111; --muted:#666; --line:#ddd; }
+* { box-sizing: border-box; }
+body { margin:0; padding:1rem 1.5rem 3rem; font:16px/1.4 system-ui,sans-serif; color:var(--fg); max-width:1200px; margin-inline:auto; }
+h1 { margin:.2rem 0; font-size:1.5rem; }
+.sub, .note { color:var(--muted); font-size:.85rem; }
+#drop { display:flex; flex-direction:column; gap:.3rem; padding:2rem; border:2px dashed #999; border-radius:10px; text-align:center; cursor:pointer; }
+#drop.over { background:#eef6fc; border-color:#3b8ed0; }
+#file { position:absolute; opacity:0; width:1px; height:1px; }
+#file:focus-visible + #status, #drop:focus-within { outline:2px solid #3b8ed0; }
+#status { min-height:1.4em; }
+#status.error { color:#b00020; }
+.controls { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin:1rem 0; }
+.controls input[type=range] { flex:1; min-width:200px; }
+output { font-weight:700; }
+#maps { display:flex; justify-content:center; }
+.mapbox { width:100%; max-width:380px; }
+.mapbox h3 { font-size:1rem; margin:0 0 .3rem; }
+.map { width:100%; height:auto; }
+.band { cursor:pointer; }
+.band:hover { opacity:.85; }
+.band.sel { stroke:#000; stroke-width:2; }
+.lbl { font:700 22px system-ui,sans-serif; }
+#legend { list-style:none; padding:0; margin:1rem 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:.4rem .8rem; }
+#legend button { all:unset; display:flex; align-items:center; gap:.5rem; cursor:pointer; padding:.25rem .4rem; border-radius:6px; width:100%; }
+#legend button:hover, #legend button:focus-visible { background:#f2f2f2; }
+#legend button[aria-pressed=true] { background:#e6eef5; font-weight:600; }
+.sw { width:18px; height:14px; border:1px solid #333; flex:none; }
+.pct { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+#names { margin-top:1rem; }
+#names h2 { font-size:1.1rem; }
+#search { padding:.4rem .6rem; width:100%; max-width:320px; }
+.tablewrap { max-height:420px; overflow:auto; border:1px solid var(--line); margin-top:.5rem; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:.3rem .6rem; border-bottom:1px solid #eee; }
+th { position:sticky; top:0; background:#fafafa; }
+.num { text-align:right; font-variant-numeric:tabular-nums; }
