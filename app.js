@@ -104,12 +104,19 @@
     if (selectedCat) $('names').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  // SCB files are often Windows-1252; fall back when UTF-8 decoding yields replacement characters.
+  async function readText(file) {
+    const buf = await file.arrayBuffer();
+    const utf8 = new TextDecoder('utf-8').decode(buf);
+    return utf8.includes('\uFFFD') ? new TextDecoder('windows-1252').decode(buf) : utf8;
+  }
+
   async function load(file) {
     if (!file) return;
     setStatus(`Reading ${file.name}…`);
     try {
       await new Promise((r) => setTimeout(r)); // let the status paint before heavy work
-      data = build(ParseCsv.parseCsv(await file.text()));
+      data = build(ParseCsv.parseCsv(await readText(file)));
     } catch (e) {
       setStatus(e.message || 'Could not read the file.', true);
       return;

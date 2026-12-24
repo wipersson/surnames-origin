@@ -31,3 +31,10 @@ test('parses wide format and rejects junk', () => {
   assert.strictEqual(rows.get('Berg').get(2000), 15);
   assert.throws(() => parseCsv('a,b\nx,y\n'));
 });
+
+test('parseCsv handles tab delimiter and thousands separators', () => {
+  const { parseCsv } = require('./parse.js');
+  const r = parseCsv('name\t2019\t2020\nLindström\t24,149\t25,000\nWallin\t12,870\t..');
+  assert.equal(r.rows.get('Lindström').get(2019), 24149);
+  assert.equal(r.rows.get('Wallin').get(2020), undefined);
+});

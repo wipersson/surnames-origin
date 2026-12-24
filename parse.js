@@ -19,7 +19,8 @@
   }
 
   function toCount(v) {
-    const s = String(v).replace(/[\s\u00a0]/g, '');
+    let s = String(v).replace(/[\s\u00a0]/g, '');
+    if (/^\d{1,3}([,.]\d{3})+$/.test(s)) s = s.replace(/[,.]/g, '');
     if (!/^\d+$/.test(s)) return null;
     return parseInt(s, 10);
   }
@@ -29,7 +30,7 @@
     text = text.replace(/^\uFEFF/, '');
     const lines = text.split(/\r?\n/).filter((l) => l.trim() !== '');
     if (lines.length < 2) throw new Error('The file has no data rows.');
-    const delim = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ';' : ',';
+    const delim = [',', ';', '\t'].reduce((best, d) => ((lines[0].split(d).length > lines[0].split(best).length) ? d : best), ',');
     const header = splitLine(lines[0], delim);
     const yearCols = header.map((h, i) => [h.trim(), i]).filter(([h]) => /^(19|20)\d\d$/.test(h));
     const rows = new Map();
