@@ -3,10 +3,6 @@
 body { margin:0; padding:1rem 1.5rem 3rem; font:16px/1.4 system-ui,sans-serif; color:var(--fg); max-width:1200px; margin-inline:auto; }
 h1 { margin:.2rem 0; font-size:1.5rem; }
 .sub, .note { color:var(--muted); font-size:.85rem; }
-#drop { display:flex; flex-direction:column; gap:.3rem; padding:2rem; border:2px dashed #999; border-radius:10px; text-align:center; cursor:pointer; }
-#drop.over { background:#eef6fc; border-color:#3b8ed0; }
-#file { position:absolute; opacity:0; width:1px; height:1px; }
-#file:focus-visible + #status, #drop:focus-within { outline:2px solid #3b8ed0; }
 #status { min-height:1.4em; }
 #status.error { color:#b00020; }
 .controls { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin:1rem 0; }

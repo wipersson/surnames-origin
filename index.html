@@ -13,19 +13,10 @@
 </header>
 
 <p id="status" role="status"></p>
-<section id="upload">
-  <label id="drop" for="file">
-    <strong>Upload the SCB CSV file</strong>
-    <span>Drag &amp; drop or click. Columns: surname, year, count. The file is processed locally in your browser.</span>
-  </label>
-  <input id="file" type="file" accept=".csv,text/csv,text/plain">
-</section>
-
 <main id="app" hidden>
   <div class="controls">
     <label for="year">Year: <output id="yearOut"></output></label>
     <input id="year" type="range" min="0" max="0" step="1">
-    <button id="reload" type="button">Load another file</button>
   </div>
 
   <div id="maps"></div>
@@ -45,10 +36,10 @@
   Non-Swedish = everything except Swedish and unclassified.</p>
 </main>
 
-<script src="classify.js?v=4"></script>
-<script src="parse.js?v=3"></script>
-<script src="sweden-path.js?v=3"></script>
-<script src="map.js?v=3"></script>
-<script src="app.js?v=4"></script>
+<script src="classify.js?v=5"></script>
+<script src="parse.js?v=5"></script>
+<script src="sweden-path.js?v=5"></script>
+<script src="map.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
